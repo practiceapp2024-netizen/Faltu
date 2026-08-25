@@ -1,0 +1,97 @@
+.motivational-quotes {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border-radius: 12px;
+  padding: 24px;
+  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+  text-align: center;
+  color: white;
+  position: relative;
+  overflow: hidden;
+}
+
+.motivational-quotes::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+  animation: shimmer 3s infinite;
+}
+
+@keyframes shimmer {
+  0% { transform: translate(-50%, -50%) rotate(0deg); }
+  100% { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+.quote-content {
+  position: relative;
+  z-index: 1;
+  transition: opacity 0.3s ease;
+}
+
+.quote-content.fade-in {
+  opacity: 1;
+}
+
+.quote-content.fade-out {
+  opacity: 0;
+}
+
+.quote-icon {
+  font-size: 3rem;
+  margin-bottom: 16px;
+}
+
+.quote-text {
+  font-size: 1.2rem;
+  font-weight: 500;
+  line-height: 1.6;
+  margin: 0 0 16px 0;
+  font-style: italic;
+}
+
+.quote-author {
+  font-size: 1rem;
+  opacity: 0.9;
+  margin: 0;
+  font-weight: 600;
+}
+
+.new-quote-btn {
+  position: relative;
+  z-index: 1;
+  margin-top: 20px;
+  padding: 10px 24px;
+  background: rgba(255, 255, 255, 0.2);
+  border: 2px solid rgba(255, 255, 255, 0.5);
+  border-radius: 25px;
+  color: white;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s;
+  backdrop-filter: blur(10px);
+}
+
+.new-quote-btn:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.3);
+  border-color: white;
+  transform: translateY(-2px);
+}
+
+.new-quote-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+@media (max-width: 600px) {
+  .quote-text {
+    font-size: 1rem;
+  }
+
+  .quote-icon {
+    font-size: 2.5rem;
+  }
+}
